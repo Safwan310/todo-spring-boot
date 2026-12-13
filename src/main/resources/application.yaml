@@ -4,3 +4,16 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: https://mvlhzyzvcmidzbqjoupk.supabase.co/auth/v1/.well-known/jwks.json
+          issuer-uri: https://mvlhzyzvcmidzbqjoupk.supabase.co/auth/v1
+          jws-algorithms: ES256
+          audiences: authenticated
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
