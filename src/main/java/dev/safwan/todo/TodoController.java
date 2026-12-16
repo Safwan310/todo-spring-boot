@@ -62,6 +62,7 @@ public class TodoController {
         if(req.title() != null){
             todoRecord.setTitle(req.title());
         }
+        todoRepository.flush();//to set proper value for updatedAt
         return TodoResponse.from(todoRecord);
     }
 
